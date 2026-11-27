@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    <title>Normal Puppet</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <main>
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar_inner">
+                    <ul class="logo_nav">
+                        <li class="logo"><a href="index.html"><img  src="Images/puppet.jpg" alt="puppet" width="200"></a></li>
+                    </ul>
+                    <ul class="main_nav">
+                        <li><a href="art.html">Art</a></li>
+                       <!-- <li><a href="about.html">About</a></li>-->
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="review.html">Reviews</a></li>
+                        <li><a href="characters.html">Characters</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="contact">
+            <div class="container">
+                <h1>Email at</h1>
+                <a href="mailto:normalpuppet7@gmail.com">normalpuppet7@gmail.com</a>
+
+                <h1>Discord</h1>
+                <span>normalpuppet</span>
+                
+                <h1>Blue Sky</h1>
+                <a href="https://bsky.app/profile/normalpuppet.bsky.social">normalpuppet.bsky.social</a>
+
+                <h1>Talk to me</h1>
+                <div id="notification" class="notification">Your message has been submitted, thanks.</div>
+                <form action="self" method="post" id="contact-form" class="contact_form">
+                    <label for="email">Your email:</label><br>
+                    <input type="email" id="email" name="email" placeholder="name@domain.tld" required><br>
+                    <label for="message">Your message:</label><br>
+                    <textarea id="message" name="message" placeholder="Your message goes here" required></textarea><br><br>
+                    <input type="submit" value="Submit">
+                </form> 
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p class="pbg"><small>Thank you for looking. Copyright &#169; 2026 </small></p>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(() => {
+            $("#contact-form").submit(function(e){
+                e.preventDefault();
+
+                var data = $('#contact-form').serializeArray().reduce(function(obj, item) {
+                    obj[item.name] = item.value;
+                    return obj;
+                }, {});
+
+                fetch("https://discord.com/api/webhooks/1575895232132808828/ZeLmtYcYwTiDpmsRnSdGxCMCNZiznhzxE66fXnd7aesK9qjKyTkGN4t2ck-aY8S27_IU", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        content: `${data.email} says: \n\n${data.message}`
+                    })
+                });
+
+                $('#notification').show();
+                setTimeout(() => {
+                    $('#notification').hide();
+                }, 3000);
+            });
+        })
+
+    </script>
+</body>
